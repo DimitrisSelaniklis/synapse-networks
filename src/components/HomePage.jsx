@@ -1,114 +1,168 @@
-import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
-import AboutUs from './AboutUs';
-import Carousel from './Carousel';
+import React, { useState } from 'react';
+import { Modal } from 'react-bootstrap';
+import '@fontsource/ibm-plex-sans/greek-400.css';
+import '@fontsource/ibm-plex-sans/greek-600.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import './site.css';
 import ContactUs from './ContactUs';
 
+// Loaded once at build time, no useEffect or "Loading images..." state needed.
+const projectImages = Object.values(
+  import.meta.glob('../assets/carousel_images/*.{jpg,jpeg,JPEG,png,gif}', { eager: true })
+).map((m) => m.default);
 
+const services = [
+  {
+    title: 'Οπτικές ίνες',
+    text: 'FTTH, backbone, τερματισμοί και συγκολλήσεις, με μετρήσεις OTDR σε κάθε σύνδεση.',
+  },
+  {
+    title: 'Δίκτυα χαλκού',
+    text: 'Δομημένη καλωδίωση, τηλεφωνία και συντήρηση legacy υποδομών.',
+  },
+  {
+    title: 'Δίκτυα LAN',
+    text: 'Τοπικά δίκτυα για επιχειρήσεις, ξενοδοχεία και κατοικίες.',
+  },
+];
 
 const HomePage = () => {
-  return (
-    <div className="homepage is-preload" id="page-wrapper">
-      {/* Header Wrapper */}
-      <div id="header-wrapper">
-        <div className="container">
-          {/* Banner */}
-          <div id="banner">
-            <img
-              src="images/logo_2.jpg"
-              alt="Logo"
-              style={{ width: '30%', display: 'block', margin: 'auto' }}
-            />
-            <br />
-            <h2 style={{ color: '#1b2f55' }}>
-              <strong>Synapse - Networks</strong>
-              <br />
-              <div style={{ fontSize: 'large' }}>Intelligent Connectivity</div>
-            </h2>
-          </div>
-        </div>
-      </div>
+  const [active, setActive] = useState(null);
 
-      {/* Main Wrapper */}
-      <div id="main-wrapper">
-        
-        {/* About Us Section */}
-        <section>
-          <AboutUs />
+  return (
+    <>
+      {/* React 19 hoists these into <head> */}
+      <title>Synapse Networks | Οπτικές ίνες και δομημένη καλωδίωση</title>
+      <meta
+        name="description"
+        content="Μελέτη, σχεδιασμός και εγκατάσταση δικτύων οπτικών ινών, χαλκού και LAN για επιχειρήσεις, ξενοδοχεία και παρόχους."
+      />
+
+      <header className="sn-nav">
+        <div className="sn-wrap sn-nav-inner">
+          <a href="#top" className="sn-brand">Synapse Networks</a>
+          <nav aria-label="Κύρια πλοήγηση">
+            <a href="#services">Υπηρεσίες</a>
+            <a href="#projects">Έργα</a>
+            <a href="#contact" className="sn-nav-cta">Επικοινωνία</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="sn-hero">
+          <div className="sn-wrap sn-hero-grid">
+            <div>
+              <h1>Δίκτυα οπτικών ινών και καλωδίωσης, από τη μελέτη έως την παράδοση</h1>
+              <p className="sn-lead">
+                Η Synapse Networks Ο.Ε. σχεδιάζει και υλοποιεί τηλεπικοινωνιακές υποδομές για
+                επιχειρήσεις, ξενοδοχεία και παρόχους.
+              </p>
+              <div className="sn-actions">
+                <a href="#contact" className="sn-btn sn-btn-primary">Ζητήστε προσφορά</a>
+                <a href="#projects" className="sn-btn sn-btn-ghost">Δείτε τα έργα μας</a>
+              </div>
+            </div>
+
+            {/* An OTDR trace: the measurement we hand over after every fiber job */}
+            <svg
+              className="sn-trace"
+              viewBox="0 0 600 260"
+              role="img"
+              aria-label="Γράφημα μέτρησης OTDR οπτικής ίνας"
+            >
+              <defs>
+                <pattern id="grid" width="50" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M50 0H0V40" fill="none" stroke="currentColor" strokeWidth="1" />
+                </pattern>
+              </defs>
+              <rect width="600" height="260" fill="url(#grid)" className="sn-trace-grid" />
+              <path
+                pathLength="1"
+                className="sn-trace-line"
+                d="M0 50 L90 62 L96 38 L99 76 L220 100 L226 94 L229 122 L360 146 L366 118 L369 164 L520 198 L526 150 L529 232 L600 234"
+              />
+            </svg>
+          </div>
         </section>
 
-        {/* Partners Section */}
-        {/* <section className="partners-section">
-          <h2>Οι Συνεργάτες μας</h2>
-          <div className="logo-track-wrapper" aria-label="Partners logos scrolling">
-            <div className="logo-track" aria-live="off" aria-atomic="true" role="list">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <img key={i} src="images/avax_logo.png" alt={`Partner ${i + 1}`} />
+        <section id="services" className="sn-section">
+          <div className="sn-wrap sn-about">
+            <img
+              src="images/optiki_ina_3.jpg"
+              alt="Δέσμη οπτικών ινών"
+              width="480"
+              height="360"
+              loading="lazy"
+            />
+            <div>
+              <h2>Τι αναλαμβάνουμε</h2>
+              <p>
+                Πιστοποιημένοι τεχνικοί με πολυετή εμπειρία σε επιχειρηματικούς και ξενοδοχειακούς
+                χώρους και σε έργα παρόχων. Κάθε έργο περιλαμβάνει μελέτη, προσαρμοσμένη τεχνική
+                πρόταση και εγκατάσταση με επαγγελματικό εξοπλισμό.
+              </p>
+            </div>
+          </div>
+          <div className="sn-wrap sn-services">
+            {services.map((s) => (
+              <div key={s.title} className="sn-service">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="sn-section sn-section-alt">
+          <div className="sn-wrap">
+            <h2>Τα έργα μας</h2>
+            <div className="sn-gallery">
+              {projectImages.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  className="sn-thumb"
+                  onClick={() => setActive(src)}
+                  aria-label={`Μεγέθυνση φωτογραφίας έργου ${i + 1}`}
+                >
+                  <img src={src} alt={`Έργο ${i + 1}`} loading="lazy" />
+                </button>
               ))}
             </div>
           </div>
-        </section> */}
-
-        {/* Carousel Section */}
-        <section>
-          <h2 className="section-header">Τα Έργα Μας</h2>
-          <Carousel />
         </section>
 
-        {/* Posts Section */}
-        {/* <h2 className="section-header">Τα Έργα Μας</h2>
-        <section className="posts-section">
-          <div className="post">
-            <img src="images/rack_final.jpg" alt="Post 1" />
-            <p>Short description for post one.</p>
-            <button>Learn More</button>
-          </div>
-          <div className="post">
-            <img src="https://via.placeholder.com/300x200" alt="Post 2" />
-            <p>Short description for post two.</p>
-            <button>Learn More</button>
-          </div>
-          <div className="post">
-            <img src="https://via.placeholder.com/300x200" alt="Post 3" />
-            <p>Short description for post three.</p>
-            <button>Learn More</button>
-          </div>
-        </section> */}
-
-        {/* Contact Section */}
-        <section>
-          <ContactUs />
-        </section>
-
-      </div>
-
-      {/* Footer Section */}
-      <footer id="footer-wrapper" className="py-4 mt-auto">
-        <Container>
-          <Row>
-            <Col md={6}>
-              <h2>Synapse Networks ©</h2>
+        <section id="contact" className="sn-section">
+          <div className="sn-wrap sn-contact">
+            <div>
+              <h2>Ζητήστε προσφορά</h2>
               <p>
-                Έχετε ερωτήσεις ή χρειάζεστε λύσεις προσαρμοσμένες στις ανάγκες σας; 
-								Επικοινωνήστε μαζί μας για να συζητήσουμε τις επιλογές σας και να κανονίσουμε ένα ραντεβού. 
-								Είμαστε εδώ για να σας βοηθήσουμε να περάσετε στην επόμενη γενιά συνδεσιμότητας
+                Πείτε μας για το έργο σας και θα επικοινωνήσουμε μαζί σας για να συζητήσουμε τις
+                επιλογές και να κανονίσουμε ραντεβού.
               </p>
-            </Col>
-            <Col md={6} className="text-md-end">
-              <h2>Επικοινωνήστε μαζί μας</h2>
-              <div className="d-flex justify-content-md-end align-items-center gap-2">
-                Email:
-                <a href="mailto:info@synapse-networks.gr">
-                  info@synapse-networks.gr
-                </a>
-              </div>
-            </Col>
+              <p>
+                <a href="mailto:info@synapse-networks.gr">info@synapse-networks.gr</a>
+              </p>
+            </div>
+            <ContactUs />
+          </div>
+        </section>
+      </main>
 
-          </Row>
-        </Container>
+      <footer className="sn-footer">
+        <div className="sn-wrap">
+          © {new Date().getFullYear()} Synapse Networks Ο.Ε.
+        </div>
       </footer>
 
-    </div>
+      <Modal show={!!active} onHide={() => setActive(null)} centered size="xl">
+        <Modal.Body className="p-0">
+          {active && <img src={active} alt="Φωτογραφία έργου" className="sn-lightbox" />}
+        </Modal.Body>
+      </Modal>
+    </>
   );
 };
 
